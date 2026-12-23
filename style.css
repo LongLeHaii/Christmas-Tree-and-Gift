@@ -1,0 +1,220 @@
+:root {
+  --night: #10243a;
+  --cream: #fbf3e0;
+  --muted: #bccddb;
+  --gold: #ffd76a;
+  --red: #c62b2f;
+  --line: rgba(251, 243, 224, .3);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: linear-gradient(#0b1a2c, #1b3a55 70%, #365a75) fixed var(--night);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+.hills {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: 32vh;
+  z-index: -1;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+main {
+  max-width: 1160px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 16px 24px;
+  display: grid;
+  grid-template: "intro stage" auto "controls stage" auto / minmax(0, 1fr) minmax(0, 1.15fr);
+  align-content: center;
+  gap: 24px 56px;
+}
+
+.intro { grid-area: intro; align-self: end; }
+/* Cỡ cây thông: tăng 92vh để cây to hơn, giảm để nhỏ lại */
+.stage {
+  grid-area: stage;
+  place-self: center;
+  position: relative;
+  width: min(100%, 92vh * 400 / 590);
+  aspect-ratio: 400 / 590;
+}
+.controls { grid-area: controls; }
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { margin: 0 0 12px; font-size: clamp(2rem, 4.2vw, 3.1rem); }
+
+.countdown { margin: 0; font-size: 1.15rem; color: var(--muted); }
+.countdown strong { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* ---------- Cây thông ---------- */
+#tree {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: crosshair;
+}
+
+.bulb { fill: #41525d; }
+.lights-on .bulb { fill: var(--c); filter: drop-shadow(0 0 5px var(--c)); animation: twinkle 2.4s var(--d) infinite; }
+@keyframes twinkle { 50% { opacity: .35; } }
+
+.star-glow { fill: var(--gold); opacity: 0; filter: blur(14px); transition: opacity .5s; }
+.lights-on .star-glow { opacity: .55; }
+
+#star { pointer-events: none; }
+#lights { pointer-events: none; }
+.ornament { cursor: pointer; }
+.ornament use { transform-origin: 0 -16px; animation: hang .7s ease-out; }
+@keyframes hang {
+  0% { transform: rotate(22deg) scale(.4); }
+  50% { transform: rotate(-12deg); }
+  75% { transform: rotate(6deg); }
+}
+
+/* Khi có nhạc, JavaScript điều khiển độ sáng của từng nhóm đèn */
+.dancing .bulb { animation: none; }
+.dancing .star-glow { transition: none; }
+
+/* ---------- Hộp quà ---------- */
+.gifts {
+  position: absolute;
+  inset: auto 0 3%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 3.5%;
+  pointer-events: none;
+}
+
+.gift {
+  width: 18%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+.gift:nth-child(2) { width: 22%; }
+.gift svg { display: block; width: 100%; overflow: visible; }
+.gift .lid { transition: transform .25s; transform-origin: 50% 100%; }
+.gift:hover .lid, .gift:focus-visible .lid { transform: translateY(-7px) rotate(-4deg); }
+.gift:hover { background: none; }
+
+#card-text { white-space: pre-line; } /* giữ chỗ xuống dòng trong lời chúc */
+
+/* ---------- Điều khiển ---------- */
+.controls { display: grid; gap: 14px; align-content: start; max-width: 420px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; }
+
+.palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.palette label { position: relative; cursor: pointer; }
+.palette input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.palette svg {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: rgba(11, 26, 44, .7);
+}
+.palette label:hover svg { border-color: var(--cream); }
+.palette input:checked + svg { border-color: var(--gold); background: #0b1a2c; }
+
+.hint { margin: 6px 0 0; font-size: .9rem; color: #dde8f0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+button { font: inherit; cursor: pointer; }
+.row button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--cream);
+  background: rgba(11, 26, 44, .7);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.row button:hover { border-color: var(--cream); }
+.row button[aria-pressed="true"] { color: #2b1c00; background: var(--gold); border-color: var(--gold); }
+
+#btn-music { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.music { position: relative; }
+.song-menu {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  z-index: 3;
+  display: grid;
+  gap: 4px;
+  max-height: 260px;
+  padding: 8px;
+  overflow-y: auto;
+  background: #0b1a2c;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+.song-menu[hidden] { display: none; }
+.song-menu button { text-align: left; border-color: transparent; overflow-wrap: anywhere; }
+.song-menu p { margin: 8px; }
+:focus-visible, .palette input:focus-visible + svg { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Thiệp ---------- */
+dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 36px 32px 28px;
+  color: #3a2020;
+  background: var(--cream);
+  border: 10px solid;
+  border-image: repeating-linear-gradient(45deg, var(--red) 0 12px, #fff 12px 24px) 10;
+  text-align: center;
+}
+dialog::backdrop { background: rgba(6, 15, 26, .7); }
+dialog[open] { animation: open .3s ease-out; }
+@keyframes open { from { transform: translateY(24px) scale(.94); opacity: 0; } }
+dialog h2 { margin: 0 0 12px; color: var(--red); font-size: 1.7rem; overflow-wrap: anywhere; }
+dialog img { display: block; max-width: 100%; max-height: 46vh; margin: 0 auto 18px; border-radius: 6px; }
+dialog [hidden] { display: none; }
+dialog .missing { padding: 12px; font-size: .95rem; border: 1px dashed #a88; overflow-wrap: anywhere; }
+dialog p { margin: 0 0 24px; font-size: 1.1rem; }
+dialog button {
+  min-height: 44px;
+  padding: 8px 22px;
+  color: #fff;
+  background: var(--red);
+  border: 0;
+  border-radius: 10px;
+}
+dialog button:hover { background: #a51f25; }
+dialog:focus-visible { outline: none; }
+dialog :focus-visible { outline-color: #3a2020; }
+
+@media (max-width: 760px) {
+  main { grid-template: "intro" "stage" "controls" / minmax(0, 1fr); padding: 20px 16px 32px; gap: 20px; }
+  .intro { text-align: center; }
+  .controls { max-width: none; padding: 16px; border-radius: 14px; background: rgba(11, 26, 44, .75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
