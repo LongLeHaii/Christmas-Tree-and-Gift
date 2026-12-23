@@ -18,12 +18,12 @@ window.GIFTS = [
     loiChuc: ``,
   },
   {
-    ten: `cả nhà`,
+    ten: `bạn`,
     anh: `ngoi-nha-tuyet.png`,
     loiChuc: ``,
   },
   {
-    ten: `người thương`,
+    ten: `bạn`,
     anh: `ong-gia-noel.png`,
     loiChuc: ``,
   },
